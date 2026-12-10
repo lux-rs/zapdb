@@ -1,4 +1,4 @@
-use fjall::KeyspaceCreateOptions;
+use zapdb::KeyspaceCreateOptions;
 use lsm_tree::compaction::filter::{
     CompactionFilter, Context as CompactionFilterContext, Factory, ItemAccessor, Verdict,
 };
@@ -36,10 +36,10 @@ impl Factory for MyFactory {
 }
 
 #[test]
-fn compaction_filter() -> fjall::Result<()> {
+fn compaction_filter() -> zapdb::Result<()> {
     let folder = get_tmp_folder();
 
-    let db = fjall::Database::builder(&folder)
+    let db = zapdb::Database::builder(&folder)
         .with_compaction_filter_factories(Arc::new(|keyspace| match keyspace {
             "my_items" => Some(Arc::new(MyFactory)),
             _ => None,
@@ -90,11 +90,11 @@ fn compaction_filter() -> fjall::Result<()> {
 }
 
 #[test]
-fn compaction_filter_recover() -> fjall::Result<()> {
+fn compaction_filter_recover() -> zapdb::Result<()> {
     let folder = get_tmp_folder();
 
     {
-        let db = fjall::Database::builder(&folder)
+        let db = zapdb::Database::builder(&folder)
             .with_compaction_filter_factories(Arc::new(|keyspace| match keyspace {
                 "my_items" => Some(Arc::new(MyFactory)),
                 _ => None,
@@ -106,7 +106,7 @@ fn compaction_filter_recover() -> fjall::Result<()> {
     }
 
     {
-        let db = fjall::Database::builder(&folder)
+        let db = zapdb::Database::builder(&folder)
             .with_compaction_filter_factories(Arc::new(|keyspace| match keyspace {
                 "my_items" => Some(Arc::new(MyFactory)),
                 _ => None,

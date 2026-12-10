@@ -1,4 +1,4 @@
-use fjall::{Database, Guard, Keyspace, UserKey, UserValue};
+use zapdb::{Database, Guard, Keyspace, UserKey, UserValue};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -50,7 +50,7 @@ pub struct SongDatabase {
 }
 
 impl SongDatabase {
-    pub fn get(&self, key: &str) -> fjall::Result<Option<Song>> {
+    pub fn get(&self, key: &str) -> zapdb::Result<Option<Song>> {
         let Some(item) = self.tree.get(key)? else {
             return Ok(None);
         };
@@ -61,24 +61,24 @@ impl SongDatabase {
         Ok(Some(song))
     }
 
-    pub fn insert(&self, song: &Song) -> fjall::Result<()> {
+    pub fn insert(&self, song: &Song) -> zapdb::Result<()> {
         let serialized: Vec<u8> = song.into();
         self.tree.insert(&song.id, serialized)
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = fjall::Result<Song>> + '_ {
+    pub fn iter(&self) -> impl Iterator<Item = zapdb::Result<Song>> + '_ {
         self.tree
             .iter()
             .map(|kv| kv.into_inner())
             .map(|item| item.map(Song::from))
     }
 
-    pub fn len(&self) -> fjall::Result<usize> {
+    pub fn len(&self) -> zapdb::Result<usize> {
         self.tree.len()
     }
 }
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = std::path::Path::new(".fjall_data");
 
     let items = vec![
@@ -110,7 +110,7 @@ fn main() -> fjall::Result<()> {
 
     {
         let db = Database::builder(path).open()?;
-        let tree = db.keyspace("songs", fjall::KeyspaceCreateOptions::default)?;
+        let tree = db.keyspace("songs", zapdb::KeyspaceCreateOptions::default)?;
 
         let song_db = SongDatabase {
             db: db.clone(),
@@ -126,7 +126,7 @@ fn main() -> fjall::Result<()> {
                 song_db.insert(item_to_insert)?;
             }
         }
-        db.persist(fjall::PersistMode::SyncAll)?;
+        db.persist(zapdb::PersistMode::SyncAll)?;
 
         assert_eq!(items.len(), song_db.len()?);
     }
@@ -136,7 +136,7 @@ fn main() -> fjall::Result<()> {
         println!("\nReloading...");
 
         let db = Database::builder(path).temporary(true).open()?;
-        let tree = db.keyspace("songs", fjall::KeyspaceCreateOptions::default)?;
+        let tree = db.keyspace("songs", zapdb::KeyspaceCreateOptions::default)?;
 
         let song_db = SongDatabase {
             db: db.clone(),

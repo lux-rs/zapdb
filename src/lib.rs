@@ -26,7 +26,7 @@
 //! ## Basic usage
 //!
 //! ```
-//! use fjall::{PersistMode, Database, KeyspaceCreateOptions};
+//! use zapdb::{PersistMode, Database, KeyspaceCreateOptions};
 //! #
 //! # let folder = tempfile::tempdir().unwrap();
 //!
@@ -66,7 +66,7 @@
 //! // When the database is dropped, it will try to persist with `PersistMode::SyncAll` as well
 //! db.persist(PersistMode::SyncAll)?;
 //! #
-//! # Ok::<_, fjall::Error>(())
+//! # Ok::<_, zapdb::Error>(())
 //! ```
 
 #![doc(html_logo_url = "https://raw.githubusercontent.com/fjall-rs/fjall/main/logo.png")]

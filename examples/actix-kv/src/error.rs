@@ -1,7 +1,7 @@
 use actix_web::{HttpResponse, ResponseError};
 
 #[derive(Debug)]
-pub struct MyError(fjall::Error);
+pub struct MyError(zapdb::Error);
 
 impl std::fmt::Display for MyError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -15,8 +15,8 @@ impl ResponseError for MyError {
     }
 }
 
-impl From<fjall::Error> for MyError {
-    fn from(value: fjall::Error) -> Self {
+impl From<zapdb::Error> for MyError {
+    fn from(value: zapdb::Error) -> Self {
         Self(value)
     }
 }

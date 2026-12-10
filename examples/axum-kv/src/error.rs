@@ -10,7 +10,7 @@ pub enum Error {
     Axum(#[from] axum::Error),
 
     #[error(transparent)]
-    Fjall(#[from] fjall::Error),
+    Fjall(#[from] zapdb::Error),
 }
 
 impl IntoResponse for Error {

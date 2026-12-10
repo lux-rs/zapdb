@@ -1,8 +1,8 @@
-use fjall::Database;
+use zapdb::Database;
 use test_log::test;
 
 #[test]
-fn batch_recovery() -> fjall::Result<()> {
+fn batch_recovery() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     for i in 0_u128..25 {

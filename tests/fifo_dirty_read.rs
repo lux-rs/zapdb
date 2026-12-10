@@ -1,8 +1,8 @@
-use fjall::Readable;
+use zapdb::Readable;
 
 #[test_log::test]
-fn fifo_dirty_read() -> fjall::Result<()> {
-    use fjall::{KeyspaceCreateOptions, SingleWriterTxDatabase};
+fn fifo_dirty_read() -> zapdb::Result<()> {
+    use zapdb::{KeyspaceCreateOptions, SingleWriterTxDatabase};
     use std::sync::Arc;
 
     let folder = tempfile::tempdir()?;
@@ -11,7 +11,7 @@ fn fifo_dirty_read() -> fjall::Result<()> {
 
     let tree = db.keyspace("default", || {
         KeyspaceCreateOptions::default()
-            .compaction_strategy(Arc::new(fjall::compaction::Fifo::new(1, None)))
+            .compaction_strategy(Arc::new(zapdb::compaction::Fifo::new(1, None)))
     })?;
 
     assert!(!tree.contains_key("a")?);

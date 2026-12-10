@@ -1,4 +1,4 @@
-use fjall::{Guard, OptimisticTxDatabase, PersistMode, Readable};
+use zapdb::{Guard, OptimisticTxDatabase, PersistMode, Readable};
 use std::path::Path;
 use std::sync::{
     atomic::{AtomicUsize, Ordering::Relaxed},
@@ -10,12 +10,12 @@ const PRODUCING_COUNT: usize = 100;
 
 const EXPECTED_COUNT: usize = PRODUCER_COUNT * PRODUCING_COUNT;
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = Path::new(".fjall_data");
 
     let db = OptimisticTxDatabase::builder(path).temporary(true).open()?;
 
-    let tasks = db.keyspace("tasks", fjall::KeyspaceCreateOptions::default)?;
+    let tasks = db.keyspace("tasks", zapdb::KeyspaceCreateOptions::default)?;
 
     let counter = Arc::new(AtomicUsize::default());
 
@@ -42,7 +42,7 @@ fn main() -> fjall::Result<()> {
 
                 println!("producer {idx} done");
 
-                Ok::<_, fjall::Error>(())
+                Ok::<_, zapdb::Error>(())
             })
         })
         .collect::<Vec<_>>();
@@ -81,7 +81,7 @@ fn main() -> fjall::Result<()> {
                         let ms = rng.gen_range(50..200);
                         std::thread::sleep(std::time::Duration::from_millis(ms));
                     } else if counter.load(Relaxed) == EXPECTED_COUNT {
-                        return Ok::<_, fjall::Error>(());
+                        return Ok::<_, zapdb::Error>(());
                     }
                 }
             })

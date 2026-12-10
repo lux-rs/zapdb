@@ -1,7 +1,7 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 
 #[test_log::test]
-fn clear_recover() -> fjall::Result<()> {
+fn clear_recover() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -29,7 +29,7 @@ fn clear_recover() -> fjall::Result<()> {
 }
 
 #[test_log::test]
-fn clear_recover_multi_tree() -> fjall::Result<()> {
+fn clear_recover_multi_tree() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

@@ -1,8 +1,8 @@
-use fjall::{KeyspaceCreateOptions, Readable, SingleWriterTxDatabase};
+use zapdb::{KeyspaceCreateOptions, Readable, SingleWriterTxDatabase};
 use test_log::test;
 
 #[test]
-fn write_tx_multi_keys() -> fjall::Result<()> {
+fn write_tx_multi_keys() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = SingleWriterTxDatabase::builder(&folder).open()?;

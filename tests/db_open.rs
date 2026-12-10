@@ -1,7 +1,7 @@
-use fjall::Database;
+use zapdb::Database;
 
 #[test_log::test]
-fn db_open() -> fjall::Result<()> {
+fn db_open() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -17,7 +17,7 @@ fn db_open() -> fjall::Result<()> {
 }
 
 #[test_log::test]
-fn db_open_with_keyspace() -> fjall::Result<()> {
+fn db_open_with_keyspace() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

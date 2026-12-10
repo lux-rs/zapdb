@@ -1,8 +1,8 @@
-use fjall::Readable;
+use zapdb::Readable;
 
 #[test_log::test]
-fn clear_dirty_read() -> fjall::Result<()> {
-    use fjall::{KeyspaceCreateOptions, SingleWriterTxDatabase};
+fn clear_dirty_read() -> zapdb::Result<()> {
+    use zapdb::{KeyspaceCreateOptions, SingleWriterTxDatabase};
 
     let folder = tempfile::tempdir()?;
 

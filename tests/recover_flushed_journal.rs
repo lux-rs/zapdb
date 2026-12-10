@@ -1,18 +1,18 @@
-use fjall::{AbstractTree, Database, KeyspaceCreateOptions};
+use zapdb::{AbstractTree, Database, KeyspaceCreateOptions};
 use std::sync::Arc;
 use test_log::test;
 
 const ITEM_COUNT: u64 = 100;
 
-fn open_fifo(db: &Database) -> fjall::Result<fjall::Keyspace> {
+fn open_fifo(db: &Database) -> zapdb::Result<zapdb::Keyspace> {
     db.keyspace("default", || {
         KeyspaceCreateOptions::default()
-            .compaction_strategy(Arc::new(fjall::compaction::Fifo::new(u64::MAX, None)))
+            .compaction_strategy(Arc::new(zapdb::compaction::Fifo::new(u64::MAX, None)))
     })
 }
 
 #[test]
-fn recover_does_not_replay_flushed_items() -> fjall::Result<()> {
+fn recover_does_not_replay_flushed_items() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     // FIFO needs strictly monotonic keys, so count down
@@ -54,7 +54,7 @@ fn recover_does_not_replay_flushed_items() -> fjall::Result<()> {
 }
 
 #[test]
-fn recover_flushed_items_after_clear() -> fjall::Result<()> {
+fn recover_flushed_items_after_clear() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -88,7 +88,7 @@ fn recover_flushed_items_after_clear() -> fjall::Result<()> {
 }
 
 #[test]
-fn recover_partially_flushed_batch() -> fjall::Result<()> {
+fn recover_partially_flushed_batch() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let unflushed_size = {
@@ -128,8 +128,8 @@ fn recover_partially_flushed_batch() -> fjall::Result<()> {
 }
 
 #[test]
-fn recover_partially_flushed_write_tx() -> fjall::Result<()> {
-    use fjall::SingleWriterTxDatabase;
+fn recover_partially_flushed_write_tx() -> zapdb::Result<()> {
+    use zapdb::SingleWriterTxDatabase;
 
     let folder = tempfile::tempdir()?;
 

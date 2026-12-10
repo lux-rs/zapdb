@@ -1,12 +1,12 @@
-use fjall::Readable;
+use zapdb::Readable;
 use std::time::{Duration, Instant};
 
-fn main() -> fjall::Result<()> {
-    let db = fjall::SingleWriterTxDatabase::builder(".fjall_data")
+fn main() -> zapdb::Result<()> {
+    let db = zapdb::SingleWriterTxDatabase::builder(".fjall_data")
         .temporary(true)
         .open()?;
 
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
 
     let start = Instant::now();
 

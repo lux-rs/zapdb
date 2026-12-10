@@ -1,4 +1,4 @@
-use fjall::compaction::filter::*;
+use zapdb::compaction::filter::*;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -63,8 +63,8 @@ impl Factory for MyFactory {
     }
 }
 
-fn main() -> fjall::Result<()> {
-    let db = fjall::Database::builder(".fjall_data")
+fn main() -> zapdb::Result<()> {
+    let db = zapdb::Database::builder(".fjall_data")
         .with_compaction_filter_factories({
             Arc::new(move |keyspace| match keyspace {
                 "items" => Some(Arc::new(MyFactory)),
@@ -74,7 +74,7 @@ fn main() -> fjall::Result<()> {
         .temporary(true)
         .open()?;
 
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
 
     items.insert(
         "a",

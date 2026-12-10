@@ -1,9 +1,9 @@
 // Regression test for https://github.com/fjall-rs/fjall/issues/68
 
-use fjall::{Database, KeyspaceCreateOptions, KvSeparationOptions};
+use zapdb::{Database, KeyspaceCreateOptions, KvSeparationOptions};
 
 #[test_log::test]
-fn journal_recover_large_value() -> fjall::Result<()> {
+fn journal_recover_large_value() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let large_value = "a".repeat(128_000);
@@ -26,7 +26,7 @@ fn journal_recover_large_value() -> fjall::Result<()> {
 }
 
 #[test_log::test]
-fn journal_recover_large_value_blob() -> fjall::Result<()> {
+fn journal_recover_large_value_blob() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let large_value = "a".repeat(128_000);

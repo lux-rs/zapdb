@@ -1,9 +1,9 @@
-use fjall::Readable;
+use zapdb::Readable;
 
 /// Tests that modifications to a write transaction do not dirty a previously started snapshot
 #[test_log::test]
-fn tx_ryow_snapshot() -> fjall::Result<()> {
-    use fjall::{KeyspaceCreateOptions, SingleWriterTxDatabase};
+fn tx_ryow_snapshot() -> zapdb::Result<()> {
+    use zapdb::{KeyspaceCreateOptions, SingleWriterTxDatabase};
 
     let folder = tempfile::tempdir()?;
 
@@ -27,8 +27,8 @@ fn tx_ryow_snapshot() -> fjall::Result<()> {
 }
 
 #[test_log::test]
-fn tx_ryow_snapshot_ssi() -> fjall::Result<()> {
-    use fjall::{KeyspaceCreateOptions, OptimisticTxDatabase};
+fn tx_ryow_snapshot_ssi() -> zapdb::Result<()> {
+    use zapdb::{KeyspaceCreateOptions, OptimisticTxDatabase};
 
     let folder = tempfile::tempdir()?;
 

@@ -1,14 +1,14 @@
-use fjall::{Readable, SingleWriterTxDatabase, SingleWriterTxKeyspace};
+use zapdb::{Readable, SingleWriterTxDatabase, SingleWriterTxKeyspace};
 use std::path::Path;
 
 #[derive(Debug)]
 pub enum Error {
-    Storage(fjall::Error),
+    Storage(zapdb::Error),
     UniqueConstraintFailed,
 }
 
-impl From<fjall::Error> for Error {
-    fn from(value: fjall::Error) -> Self {
+impl From<zapdb::Error> for Error {
+    fn from(value: zapdb::Error) -> Self {
         Self::Storage(value)
     }
 }
@@ -41,8 +41,8 @@ fn main() -> Result<(), Error> {
         .temporary(true)
         .open()?;
 
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
-    let uniq = db.keyspace("uniq_idx", fjall::KeyspaceCreateOptions::default)?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
+    let uniq = db.keyspace("uniq_idx", zapdb::KeyspaceCreateOptions::default)?;
 
     maybe_create_item(&db, &items, &uniq, "a", "Item A")?;
     maybe_create_item(&db, &items, &uniq, "b", "Item B")?;

@@ -18,7 +18,7 @@ impl Guard {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -33,7 +33,7 @@ impl Guard {
     /// assert_eq!(b"abc", &*k);
     /// assert_eq!(Some(b"my_value".as_slice()), v.as_deref());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -51,7 +51,7 @@ impl Guard {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -66,7 +66,7 @@ impl Guard {
     /// assert_eq!(b"a", &*k);
     /// assert_eq!(b"my_value", &*v);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -81,7 +81,7 @@ impl Guard {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -91,7 +91,7 @@ impl Guard {
     /// let item = tree.prefix("a").next().unwrap().key()?;
     /// assert_eq!(b"a", &*item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -106,7 +106,7 @@ impl Guard {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -116,7 +116,7 @@ impl Guard {
     /// let item = tree.prefix("a").next().unwrap().size()?;
     /// assert_eq!(8, item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -131,7 +131,7 @@ impl Guard {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -141,7 +141,7 @@ impl Guard {
     /// let item = tree.prefix("a").next().unwrap().value()?;
     /// assert_eq!(b"my_value", &*item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors

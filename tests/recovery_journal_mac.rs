@@ -1,8 +1,8 @@
-use fjall::Database;
+use zapdb::Database;
 use test_log::test;
 
 #[test]
-fn db_journal_recovery_mac_ds_store() -> fjall::Result<()> {
+fn db_journal_recovery_mac_ds_store() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -19,7 +19,7 @@ fn db_journal_recovery_mac_ds_store() -> fjall::Result<()> {
 }
 
 #[test]
-fn db_journal_recovery_mac_underscore_file() -> fjall::Result<()> {
+fn db_journal_recovery_mac_underscore_file() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

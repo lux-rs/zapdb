@@ -70,9 +70,9 @@ impl WorkerPool {
 
         let thread_handles = claim_and_spawn(pool_size, thread_counter, |i| {
             std::thread::Builder::new()
-                .name("fjall:worker".to_string())
+                .name("zapdb:worker".to_string())
                 .spawn({
-                    log::trace!("Starting fjall worker thread #{i}");
+                    log::trace!("Starting zapdb worker thread #{i}");
 
                     let worker_state = WorkerState {
                         pool_size,

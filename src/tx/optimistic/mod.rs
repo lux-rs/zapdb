@@ -99,7 +99,7 @@ impl OptimisticTxDatabase {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{PersistMode, OptimisticTxDatabase, KeyspaceCreateOptions};
+    /// # use zapdb::{PersistMode, OptimisticTxDatabase, KeyspaceCreateOptions};
     /// # let folder = tempfile::tempdir()?;
     /// let db = OptimisticTxDatabase::builder(folder).open()?;
     /// let items = db.keyspace("my_items", KeyspaceCreateOptions::default)?;
@@ -108,7 +108,7 @@ impl OptimisticTxDatabase {
     ///
     /// db.persist(PersistMode::SyncAll)?;
     /// #
-    /// # Ok::<_, fjall::Error>(())
+    /// # Ok::<_, zapdb::Error>(())
     /// ```
     ///
     /// # Errors

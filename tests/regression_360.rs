@@ -9,39 +9,39 @@
 // reopen could then be lost, or opening the database could panic with
 // "should exist".
 #[test_log::test]
-fn issue_360_meta_keyspace_seqno_restored() -> fjall::Result<()> {
+fn issue_360_meta_keyspace_seqno_restored() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
-        let db = fjall::Database::builder(&folder).open()?;
+        let db = zapdb::Database::builder(&folder).open()?;
 
         // Create enough keyspaces for the meta keyspace to hold several
         // older entries on disk. Its writes are ingested directly as tables,
         // so no flush is involved.
         for i in 0..20 {
-            let keyspace = db.keyspace(&format!("k{i}"), fjall::KeyspaceCreateOptions::default)?;
+            let keyspace = db.keyspace(&format!("k{i}"), zapdb::KeyspaceCreateOptions::default)?;
             keyspace.insert("k", "v")?;
         }
 
-        let a = db.keyspace("a", fjall::KeyspaceCreateOptions::default)?;
+        let a = db.keyspace("a", zapdb::KeyspaceCreateOptions::default)?;
         db.delete_keyspace(a)?;
     }
 
     {
-        let db = fjall::Database::builder(&folder).open()?;
+        let db = zapdb::Database::builder(&folder).open()?;
         assert!(!db.keyspace_exists("a"));
 
         // The next meta keyspace write must get a sequence number above every
         // entry already present in the meta keyspace, including the
         // tombstone of "a".
-        let b = db.keyspace("b", fjall::KeyspaceCreateOptions::default)?;
+        let b = db.keyspace("b", zapdb::KeyspaceCreateOptions::default)?;
         b.insert("hello", "world")?;
     }
 
     {
-        let db = fjall::Database::builder(&folder).open()?;
+        let db = zapdb::Database::builder(&folder).open()?;
         assert!(db.keyspace_exists("b"));
-        let b = db.keyspace("b", fjall::KeyspaceCreateOptions::default)?;
+        let b = db.keyspace("b", zapdb::KeyspaceCreateOptions::default)?;
         assert_eq!(Some("world".as_bytes().into()), b.get("hello")?);
     }
 

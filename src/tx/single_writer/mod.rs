@@ -86,7 +86,7 @@ impl SingleWriterTxDatabase {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{PersistMode, SingleWriterTxDatabase, KeyspaceCreateOptions};
+    /// # use zapdb::{PersistMode, SingleWriterTxDatabase, KeyspaceCreateOptions};
     /// # let folder = tempfile::tempdir()?;
     /// let db = SingleWriterTxDatabase::builder(folder).open()?;
     /// let items = db.keyspace("my_items", KeyspaceCreateOptions::default)?;
@@ -95,7 +95,7 @@ impl SingleWriterTxDatabase {
     ///
     /// db.persist(PersistMode::SyncAll)?;
     /// #
-    /// # Ok::<_, fjall::Error>(())
+    /// # Ok::<_, zapdb::Error>(())
     /// ```
     ///
     /// # Errors

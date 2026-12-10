@@ -97,7 +97,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// Removes an item and returns its value if it existed.
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -114,7 +114,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -135,7 +135,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Slice, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Slice, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -151,11 +151,11 @@ impl<'tx> WriteTransaction<'tx> {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -172,7 +172,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -194,7 +194,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Slice, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Slice, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -210,11 +210,11 @@ impl<'tx> WriteTransaction<'tx> {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -231,7 +231,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -256,7 +256,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -272,7 +272,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// // Write was not committed
     /// assert_eq!(b"previous_value", &*tree.get("a")?.unwrap());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn insert<K: Into<UserKey>, V: Into<UserValue>>(
         &mut self,
@@ -291,7 +291,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -311,7 +311,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// // Deletion was not committed
     /// assert_eq!(b"previous_value", &*tree.get("a")?.unwrap());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn remove<K: Into<UserKey>>(&mut self, keyspace: &SingleWriterTxKeyspace, key: K) {
         self.inner.remove(keyspace.inner(), key);
@@ -331,7 +331,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -351,7 +351,7 @@ impl<'tx> WriteTransaction<'tx> {
     /// // Deletion was not committed
     /// assert_eq!(b"previous_value", &*tree.get("a")?.unwrap());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[doc(hidden)]
     pub fn remove_weak<K: Into<UserKey>>(&mut self, keyspace: &SingleWriterTxKeyspace, key: K) {

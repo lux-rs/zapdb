@@ -1,19 +1,19 @@
 [package]
-name = "fjall"
-description = "Log-structured, embeddable key-value storage engine"
+name = "zapdb"
+description = "ZAPDB (Rust edition) — log-structured, embeddable key-value storage engine forked from Fjall 3"
 license = "MIT OR Apache-2.0"
 version = "3.1.13"
 edition = "2021"
 rust-version = "1.90.0"
 readme = "README.md"
 include = ["src/**/*", "LICENSE-APACHE", "LICENSE-MIT", "README.md"]
-repository = "https://github.com/fjall-rs/fjall"
-homepage = "https://github.com/fjall-rs/fjall"
-keywords = ["database", "key-value", "lsm", "rocksdb", "leveldb"]
+repository = "https://github.com/lux-rs/zapdb"
+homepage = "https://lux.network"
+keywords = ["database", "key-value", "lsm", "zapdb", "rocksdb"]
 categories = ["data-structures", "database-implementations", "algorithms"]
 
 [lib]
-name = "fjall"
+name = "zapdb"
 path = "src/lib.rs"
 
 [features]

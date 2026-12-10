@@ -8,7 +8,7 @@ use axum::{
     routing::{delete, get, post, put},
     Router,
 };
-use fjall::{Database, Keyspace, PersistMode};
+use zapdb::{Database, Keyspace, PersistMode};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -179,7 +179,7 @@ async fn main() -> Result<(), Error> {
     log::info!("Opening database");
 
     let db = Database::builder(".fjall_data").open()?;
-    let tree = db.keyspace("data", fjall::KeyspaceCreateOptions::default)?;
+    let tree = db.keyspace("data", zapdb::KeyspaceCreateOptions::default)?;
 
     let state = State { db, tree };
 
@@ -216,7 +216,7 @@ mod tests {
         let data_folder = tempfile::tempdir()?;
 
         let db = Database::builder(data_folder).open()?;
-        let tree = db.keyspace("data", fjall::KeyspaceCreateOptions::default)?;
+        let tree = db.keyspace("data", zapdb::KeyspaceCreateOptions::default)?;
 
         let state = State { db, tree };
 

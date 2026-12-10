@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 #[test]
-fn keyspace_prefix_carl() -> fjall::Result<()> {
+fn keyspace_prefix_carl() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;

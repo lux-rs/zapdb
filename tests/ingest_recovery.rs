@@ -1,8 +1,8 @@
-use fjall::{Database, Readable, Slice};
+use zapdb::{Database, Readable, Slice};
 use test_log::test;
 
 #[test]
-fn ingest_recovery() -> fjall::Result<()> {
+fn ingest_recovery() -> zapdb::Result<()> {
     let path = tempfile::tempdir()?;
 
     let ks = "default";

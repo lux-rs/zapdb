@@ -1,10 +1,10 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 const ITEM_COUNT: usize = 100;
 
 #[test]
-fn recover_seqno_smoke_test() -> fjall::Result<()> {
+fn recover_seqno_smoke_test() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let seqno;
@@ -37,7 +37,7 @@ fn recover_seqno_smoke_test() -> fjall::Result<()> {
 }
 
 #[test]
-fn recover_seqno() -> fjall::Result<()> {
+fn recover_seqno() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let mut seqno;
@@ -109,7 +109,7 @@ fn recover_seqno() -> fjall::Result<()> {
 }
 
 #[test]
-fn recover_seqno_tombstone() -> fjall::Result<()> {
+fn recover_seqno_tombstone() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let mut seqno;

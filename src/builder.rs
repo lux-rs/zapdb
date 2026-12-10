@@ -161,7 +161,7 @@ impl<O: Openable> Builder<O> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{PersistMode, Database, KeyspaceCreateOptions};
+    /// # use zapdb::{PersistMode, Database, KeyspaceCreateOptions};
     /// # let folder = tempfile::tempdir()?.into_path();
     /// let db = Database::builder(&folder).temporary(true).open()?;
     ///
@@ -169,7 +169,7 @@ impl<O: Openable> Builder<O> {
     /// drop(db);
     /// assert!(!folder.try_exists()?);
     /// #
-    /// # Ok::<_, fjall::Error>(())
+    /// # Ok::<_, zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn temporary(mut self, flag: bool) -> Self {
@@ -182,7 +182,7 @@ impl<O: Openable> Builder<O> {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{PersistMode, Database, KeyspaceCreateOptions};
+    /// # use zapdb::{PersistMode, Database, KeyspaceCreateOptions};
     /// # use std::sync::Arc;
     /// # let folder = tempfile::tempdir()?.keep();
     /// use lsm_tree::compaction::filter::Factory;
@@ -198,7 +198,7 @@ impl<O: Openable> Builder<O> {
     ///     .open()?;
     ///
     /// #
-    /// # Ok::<_, fjall::Error>(())
+    /// # Ok::<_, zapdb::Error>(())
     /// ```
     pub fn with_compaction_filter_factories(mut self, f: CompactionFilterAssigner) -> Self {
         self.inner.compaction_filter_factory_assigner = Some(f);

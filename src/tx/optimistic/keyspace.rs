@@ -38,7 +38,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -52,7 +52,7 @@ impl OptimisticTxKeyspace {
     /// // Oops! approximate_len will not be reliable here
     /// assert_eq!(tree.approximate_len(), 2);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn approximate_len(&self) -> usize {
@@ -64,7 +64,7 @@ impl OptimisticTxKeyspace {
     /// The operation will run wrapped in a transaction.
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -78,7 +78,7 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -103,7 +103,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, Slice, KeyspaceCreateOptions};
+    /// # use zapdb::{OptimisticTxDatabase, Slice, KeyspaceCreateOptions};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -117,11 +117,11 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -135,7 +135,7 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -172,7 +172,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, Slice, KeyspaceCreateOptions};
+    /// # use zapdb::{OptimisticTxDatabase, Slice, KeyspaceCreateOptions};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -186,11 +186,11 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -204,7 +204,7 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -238,7 +238,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -247,7 +247,7 @@ impl OptimisticTxKeyspace {
     ///
     /// assert!(!db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -281,7 +281,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -292,7 +292,7 @@ impl OptimisticTxKeyspace {
     /// tree.remove("a")?;
     /// assert!(db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -331,7 +331,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -342,7 +342,7 @@ impl OptimisticTxKeyspace {
     /// tree.remove_weak("a")?;
     /// assert!(db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -366,7 +366,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -376,7 +376,7 @@ impl OptimisticTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("my_value".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -393,7 +393,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -403,7 +403,7 @@ impl OptimisticTxKeyspace {
     /// let len = tree.size_of("a")?.unwrap_or_default();
     /// assert_eq!("my_value".len() as u32, len);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -421,7 +421,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -431,7 +431,7 @@ impl OptimisticTxKeyspace {
     ///
     /// assert_eq!(b"a", &*tree.first_key_value().unwrap().key()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn first_key_value(&self) -> Option<Guard> {
@@ -447,7 +447,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -457,7 +457,7 @@ impl OptimisticTxKeyspace {
     ///
     /// assert_eq!(b"b", &*tree.last_key_value().unwrap().key()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn last_key_value(&self) -> Option<Guard> {
@@ -472,7 +472,7 @@ impl OptimisticTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{OptimisticTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = OptimisticTxDatabase::builder(folder).open()?;
@@ -482,7 +482,7 @@ impl OptimisticTxKeyspace {
     /// assert!(tree.contains_key("a")?);
     /// assert!(!tree.contains_key("b")?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors

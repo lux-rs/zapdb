@@ -1,8 +1,8 @@
-use fjall::{Database, PersistMode};
+use zapdb::{Database, PersistMode};
 use test_log::test;
 
 #[test]
-fn db_journal_recovery_no_journal_files() -> fjall::Result<()> {
+fn db_journal_recovery_no_journal_files() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

@@ -1,9 +1,9 @@
-use fjall::{Database, KeyspaceCreateOptions, KvSeparationOptions};
+use zapdb::{Database, KeyspaceCreateOptions, KvSeparationOptions};
 use lsm_tree::AbstractTree;
 use test_log::test;
 
 #[test]
-fn blob_kv_simple() -> fjall::Result<()> {
+fn blob_kv_simple() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -19,7 +19,7 @@ fn blob_kv_simple() -> fjall::Result<()> {
 
     tree.rotate_memtable_and_wait()?;
 
-    if let fjall::AnyTree::Blob(tree) = &tree.tree {
+    if let zapdb::AnyTree::Blob(tree) = &tree.tree {
         assert!(tree.index.disk_space() < 1_000);
 
         // NOTE: The data is compressed quite well, so it's way less than 1M
@@ -34,7 +34,7 @@ fn blob_kv_simple() -> fjall::Result<()> {
 }
 
 #[test]
-fn blob_kv_simple_recovery() -> fjall::Result<()> {
+fn blob_kv_simple_recovery() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

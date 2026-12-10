@@ -163,7 +163,7 @@ impl Database {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -180,7 +180,7 @@ impl Database {
     /// batch.commit()?;
     /// assert_eq!(tree.len()?, 3);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn batch(&self) -> WriteBatch {
@@ -264,13 +264,13 @@ impl Database {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
     /// assert_eq!(1, db.journal_count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn journal_count(&self) -> usize {
@@ -298,14 +298,14 @@ impl Database {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
     /// # let _tree = db.keyspace("default", KeyspaceCreateOptions::default)?;
     /// assert!(db.disk_space()? > 0);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn disk_space(&self) -> crate::Result<u64> {
         let journal_size = self.journal_disk_space()?;
@@ -331,7 +331,7 @@ impl Database {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{PersistMode, Database, KeyspaceCreateOptions};
+    /// # use zapdb::{PersistMode, Database, KeyspaceCreateOptions};
     /// # let folder = tempfile::tempdir()?;
     /// let db = Database::builder(folder).open()?;
     /// let items = db.keyspace("my_items", KeyspaceCreateOptions::default)?;
@@ -340,7 +340,7 @@ impl Database {
     ///
     /// db.persist(PersistMode::SyncAll)?;
     /// #
-    /// # Ok::<_, fjall::Error>(())
+    /// # Ok::<_, zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -523,7 +523,7 @@ impl Database {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -531,7 +531,7 @@ impl Database {
     /// db.keyspace("default", KeyspaceCreateOptions::default)?;
     /// assert!(db.keyspace_exists("default"));
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn keyspace_exists(&self, name: &str) -> bool {

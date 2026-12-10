@@ -37,7 +37,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -51,7 +51,7 @@ impl SingleWriterTxKeyspace {
     /// // Oops! approximate_len will not be reliable here
     /// assert_eq!(tree.approximate_len(), 2);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn approximate_len(&self) -> usize {
@@ -63,7 +63,7 @@ impl SingleWriterTxKeyspace {
     /// The operation will run wrapped in a transaction.
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -77,7 +77,7 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -96,7 +96,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, Slice, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, Slice, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -110,11 +110,11 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -128,7 +128,7 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -158,7 +158,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, Slice, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, Slice, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -172,11 +172,11 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("def".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// # use std::sync::Arc;
     /// #
     /// # let folder = tempfile::tempdir()?;
@@ -190,7 +190,7 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert!(item.is_none());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -222,7 +222,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -231,7 +231,7 @@ impl SingleWriterTxKeyspace {
     ///
     /// assert!(!db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -258,7 +258,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -269,7 +269,7 @@ impl SingleWriterTxKeyspace {
     /// tree.remove("a")?;
     /// assert!(db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -301,7 +301,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -312,7 +312,7 @@ impl SingleWriterTxKeyspace {
     /// tree.remove_weak("a")?;
     /// assert!(db.read_tx().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -333,7 +333,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -343,7 +343,7 @@ impl SingleWriterTxKeyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("my_value".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -360,7 +360,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -370,7 +370,7 @@ impl SingleWriterTxKeyspace {
     /// let len = tree.size_of("a")?.unwrap_or_default();
     /// assert_eq!("my_value".len() as u32, len);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -388,7 +388,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -398,7 +398,7 @@ impl SingleWriterTxKeyspace {
     ///
     /// assert_eq!(b"a", &*tree.first_key_value().unwrap().key()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn first_key_value(&self) -> Option<Guard> {
@@ -414,7 +414,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -424,7 +424,7 @@ impl SingleWriterTxKeyspace {
     ///
     /// assert_eq!(b"b", &*tree.last_key_value().unwrap().key()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn last_key_value(&self) -> Option<Guard> {
@@ -439,7 +439,7 @@ impl SingleWriterTxKeyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{SingleWriterTxDatabase, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = SingleWriterTxDatabase::builder(folder).open()?;
@@ -449,7 +449,7 @@ impl SingleWriterTxKeyspace {
     /// assert!(tree.contains_key("a")?);
     /// assert!(!tree.contains_key("b")?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors

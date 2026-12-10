@@ -1,8 +1,8 @@
-use fjall::Database;
+use zapdb::Database;
 use test_log::test;
 
 #[test]
-fn db_keyspaces_recovery_mac_ds_store() -> fjall::Result<()> {
+fn db_keyspaces_recovery_mac_ds_store() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -19,7 +19,7 @@ fn db_keyspaces_recovery_mac_ds_store() -> fjall::Result<()> {
 }
 
 #[test]
-fn db_keyspaces_recovery_mac_underscore() -> fjall::Result<()> {
+fn db_keyspaces_recovery_mac_underscore() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

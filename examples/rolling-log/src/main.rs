@@ -1,9 +1,9 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use std::{path::Path, sync::Arc};
 
 const LIMIT: u64 = 10_000_000;
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = Path::new(".fjall_data");
 
     let db = Database::builder(path).temporary(true).open()?;
@@ -11,7 +11,7 @@ fn main() -> fjall::Result<()> {
     let log = db.keyspace("log", || {
         KeyspaceCreateOptions::default()
             .max_memtable_size(4_000_000)
-            .compaction_strategy(Arc::new(fjall::compaction::Fifo::new(LIMIT, None)))
+            .compaction_strategy(Arc::new(zapdb::compaction::Fifo::new(LIMIT, None)))
     })?;
 
     for x in 0u64..2_500_000 {

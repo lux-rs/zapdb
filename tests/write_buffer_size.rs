@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions, KvSeparationOptions};
+use zapdb::{Database, KeyspaceCreateOptions, KvSeparationOptions};
 use test_log::test;
 
 #[test]
-fn write_buffer_size_after_insert() -> fjall::Result<()> {
+fn write_buffer_size_after_insert() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -29,7 +29,7 @@ fn write_buffer_size_after_insert() -> fjall::Result<()> {
 }
 
 #[test]
-fn write_buffer_size_blob() -> fjall::Result<()> {
+fn write_buffer_size_blob() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -58,7 +58,7 @@ fn write_buffer_size_blob() -> fjall::Result<()> {
 }
 
 #[test]
-fn write_buffer_size_after_reopen_of_flushed_db() -> fjall::Result<()> {
+fn write_buffer_size_after_reopen_of_flushed_db() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

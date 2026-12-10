@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions, Readable};
+use zapdb::{Database, KeyspaceCreateOptions, Readable};
 use test_log::test;
 
 #[test]
-fn keyspace_iter_dirty_read() -> fjall::Result<()> {
+fn keyspace_iter_dirty_read() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -27,7 +27,7 @@ fn keyspace_iter_dirty_read() -> fjall::Result<()> {
 }
 
 #[test]
-fn keyspace_snapshot_read() -> fjall::Result<()> {
+fn keyspace_snapshot_read() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -58,7 +58,7 @@ fn keyspace_snapshot_read() -> fjall::Result<()> {
 }
 
 #[test]
-fn keyspace_visible_seqno() -> fjall::Result<()> {
+fn keyspace_visible_seqno() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -81,7 +81,7 @@ fn keyspace_visible_seqno() -> fjall::Result<()> {
 }
 
 #[test]
-fn keyspace_torn_read() -> fjall::Result<()> {
+fn keyspace_torn_read() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;

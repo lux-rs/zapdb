@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 #[test]
-fn write_during_read() -> fjall::Result<()> {
+fn write_during_read() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;

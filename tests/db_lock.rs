@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 #[test]
-fn db_lock() -> fjall::Result<()> {
+fn db_lock() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -16,7 +16,7 @@ fn db_lock() -> fjall::Result<()> {
 
     assert!(matches!(
         Database::builder(&folder).open(),
-        Err(fjall::Error::Locked),
+        Err(zapdb::Error::Locked),
     ));
 
     Ok(())

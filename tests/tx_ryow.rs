@@ -1,8 +1,8 @@
-use fjall::Readable;
+use zapdb::Readable;
 
 #[test_log::test]
-fn tx_ryow() -> fjall::Result<()> {
-    use fjall::{KeyspaceCreateOptions, SingleWriterTxDatabase};
+fn tx_ryow() -> zapdb::Result<()> {
+    use zapdb::{KeyspaceCreateOptions, SingleWriterTxDatabase};
 
     let folder = tempfile::tempdir()?;
 

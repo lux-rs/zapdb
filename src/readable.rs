@@ -15,7 +15,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -32,7 +32,7 @@ pub trait Readable {
     /// let item = snapshot.get(&tree, "a")?;
     /// assert_eq!(Some("my_value".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -49,7 +49,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -59,7 +59,7 @@ pub trait Readable {
     /// let snapshot = db.snapshot();
     /// assert!(snapshot.contains_key(&tree, "a")?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -77,7 +77,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -89,7 +89,7 @@ pub trait Readable {
     /// let key = db.snapshot().first_key_value(&tree).expect("item should exist").key()?;
     /// assert_eq!(&*key, "1".as_bytes());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     fn first_key_value(&self, keyspace: impl AsRef<Keyspace>) -> Option<Guard>;
 
@@ -99,7 +99,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -111,7 +111,7 @@ pub trait Readable {
     /// let key = db.snapshot().last_key_value(&tree).expect("item should exist").key()?;
     /// assert_eq!(&*key, "5".as_bytes());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     fn last_key_value(&self, keyspace: impl AsRef<Keyspace>) -> Option<Guard>;
 
@@ -120,7 +120,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -137,7 +137,7 @@ pub trait Readable {
     /// let item = snapshot.size_of(&tree, "a")?.unwrap_or_default();
     /// assert_eq!("my_value".len() as u32, item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -156,7 +156,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -166,7 +166,7 @@ pub trait Readable {
     /// tree.insert("a", "abc")?;
     /// assert!(!db.snapshot().is_empty(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -187,7 +187,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -198,7 +198,7 @@ pub trait Readable {
     ///
     /// assert_eq!(3, db.snapshot().iter(&tree).count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     fn iter(&self, keyspace: impl AsRef<Keyspace>) -> Iter;
 
@@ -214,7 +214,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -234,7 +234,7 @@ pub trait Readable {
     /// let snapshot = db.snapshot();
     /// assert_eq!(3, snapshot.len(&tree)?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -258,7 +258,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -269,7 +269,7 @@ pub trait Readable {
     ///
     /// assert_eq!(2, db.snapshot().range(&tree, "a"..="f").count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     fn range<K: AsRef<[u8]>, R: RangeBounds<K>>(
         &self,
@@ -284,7 +284,7 @@ pub trait Readable {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions, Readable};
+    /// # use zapdb::{Database, KeyspaceCreateOptions, Readable};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -295,7 +295,7 @@ pub trait Readable {
     ///
     /// assert_eq!(2, db.snapshot().prefix(&tree, "ab").count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     fn prefix<K: AsRef<[u8]>>(&self, keyspace: impl AsRef<Keyspace>, prefix: K) -> Iter;
 }

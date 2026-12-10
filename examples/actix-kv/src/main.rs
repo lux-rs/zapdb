@@ -8,7 +8,7 @@ use actix_web::{
     App, HttpResponse, HttpServer,
 };
 use error::RouteResult;
-use fjall::{Database, Keyspace, PersistMode};
+use zapdb::{Database, Keyspace, PersistMode};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
@@ -155,7 +155,7 @@ async fn get_item(
 }
 
 #[actix_web::main]
-async fn main() -> fjall::Result<()> {
+async fn main() -> zapdb::Result<()> {
     env_logger::Builder::new()
         .filter_level(log::LevelFilter::Info)
         .init();
@@ -166,7 +166,7 @@ async fn main() -> fjall::Result<()> {
     log::info!("Opening database");
 
     let db = Database::builder(".fjall_data").open()?;
-    let tree = db.keyspace("data", fjall::KeyspaceCreateOptions::default)?;
+    let tree = db.keyspace("data", zapdb::KeyspaceCreateOptions::default)?;
 
     log::info!("Starting on port {port}");
 
@@ -198,7 +198,7 @@ mod tests {
     };
 
     #[actix_web::test]
-    async fn test_write_read() -> fjall::Result<()> {
+    async fn test_write_read() -> zapdb::Result<()> {
         env_logger::Builder::new()
             .filter_level(log::LevelFilter::Trace)
             .init();
@@ -206,7 +206,7 @@ mod tests {
         let data_folder = tempfile::tempdir()?;
 
         let db = Database::builder(&data_folder).open()?;
-        let tree = db.keyspace("data", fjall::KeyspaceCreateOptions::default)?;
+        let tree = db.keyspace("data", zapdb::KeyspaceCreateOptions::default)?;
 
         let app = App::new()
             .app_data(web::Data::new(AppState {

@@ -1,4 +1,4 @@
-use fjall::{Database, Guard, Keyspace};
+use zapdb::{Database, Guard, Keyspace};
 use serde_json::Value;
 use std::path::Path;
 
@@ -11,10 +11,10 @@ struct Triplestore {
 }
 
 impl Triplestore {
-    pub fn new<P: AsRef<Path>>(path: P) -> fjall::Result<Self> {
+    pub fn new<P: AsRef<Path>>(path: P) -> zapdb::Result<Self> {
         let db = Database::builder(path).open()?;
-        let subjects = db.keyspace("subjects", fjall::KeyspaceCreateOptions::default)?;
-        let verbs = db.keyspace("verbs", fjall::KeyspaceCreateOptions::default)?;
+        let subjects = db.keyspace("subjects", zapdb::KeyspaceCreateOptions::default)?;
+        let verbs = db.keyspace("verbs", zapdb::KeyspaceCreateOptions::default)?;
 
         Ok(Self {
             db,
@@ -23,19 +23,19 @@ impl Triplestore {
         })
     }
 
-    pub fn add_subject(&self, key: &str, data: &Value) -> fjall::Result<()> {
+    pub fn add_subject(&self, key: &str, data: &Value) -> zapdb::Result<()> {
         self.subjects
             .insert(key, serde_json::to_string(data).expect("should serialize"))
     }
 
-    pub fn add_triple(&self, from: &str, verb: &str, to: &str, data: &Value) -> fjall::Result<()> {
+    pub fn add_triple(&self, from: &str, verb: &str, to: &str, data: &Value) -> zapdb::Result<()> {
         self.verbs.insert(
             format!("{from}\0{verb}\0{to}"),
             serde_json::to_string(data).expect("should serialize"),
         )
     }
 
-    pub fn contains_subject(&self, key: &str) -> fjall::Result<bool> {
+    pub fn contains_subject(&self, key: &str) -> zapdb::Result<bool> {
         self.subjects.contains_key(key)
     }
 
@@ -44,7 +44,7 @@ impl Triplestore {
         subject: &str,
         verb: &str,
         object: &str,
-    ) -> fjall::Result<Option<Value>> {
+    ) -> zapdb::Result<Option<Value>> {
         let Some(bytes) = self.verbs.get(format!("{subject}\0{verb}\0{object}"))? else {
             return Ok(None);
         };
@@ -57,7 +57,7 @@ impl Triplestore {
         &self,
         subject: &str,
         verb: &str,
-    ) -> fjall::Result<Vec<(String, String, String, Value)>> {
+    ) -> zapdb::Result<Vec<(String, String, String, Value)>> {
         let mut result = vec![];
 
         for kv in self.verbs.prefix(format!("{subject}\0{verb}\0")) {
@@ -79,7 +79,7 @@ impl Triplestore {
     }
 }
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let store = Triplestore::new(".data")?;
 
     if !store.contains_subject("person-1")? {
@@ -127,7 +127,7 @@ fn main() -> fjall::Result<()> {
             )?;
         }
     }
-    store.db.persist(fjall::PersistMode::SyncAll)?;
+    store.db.persist(zapdb::PersistMode::SyncAll)?;
 
     let mut count = 0;
 

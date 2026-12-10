@@ -1,4 +1,4 @@
-use fjall::{Database, Guard, Keyspace, OwnedWriteBatch};
+use zapdb::{Database, Guard, Keyspace, OwnedWriteBatch};
 use format_bytes::format_bytes;
 use nanoid::nanoid;
 use std::path::Path;
@@ -9,7 +9,7 @@ fn create_item(
     index: &Keyspace,
     name: &str,
     year: u64,
-) -> fjall::Result<()> {
+) -> zapdb::Result<()> {
     let id = nanoid!();
     batch.insert(table, &id, format!("{name} [{year}]"));
 
@@ -21,12 +21,12 @@ fn create_item(
     Ok(())
 }
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = Path::new(".fjall_data");
 
     let db = Database::builder(path).temporary(true).open()?;
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
-    let sec = db.keyspace("sec_idx", fjall::KeyspaceCreateOptions::default)?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
+    let sec = db.keyspace("sec_idx", zapdb::KeyspaceCreateOptions::default)?;
 
     let mut batch = db.batch();
     create_item(&mut batch, &items, &sec, "Remain in Light", 1_980)?;
@@ -44,7 +44,7 @@ fn main() -> fjall::Result<()> {
     create_item(&mut batch, &items, &sec, "Have You In My Wilderness", 2_015)?;
 
     batch.commit()?;
-    db.persist(fjall::PersistMode::SyncAll)?;
+    db.persist(zapdb::PersistMode::SyncAll)?;
 
     // Get items from 1990 to 2000 (exclusive)
     let lo = 1_990_u64;

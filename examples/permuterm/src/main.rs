@@ -1,4 +1,4 @@
-use fjall::{Database, Guard, Result};
+use zapdb::{Database, Guard, Result};
 
 struct Permutermifier {
     term: String,
@@ -76,7 +76,7 @@ const WORDS: &[&str] = &[
 fn main() -> Result<()> {
     let db = Database::builder(".fjall_data").temporary(true).open()?;
 
-    let tree = db.keyspace("db", fjall::KeyspaceCreateOptions::default)?;
+    let tree = db.keyspace("db", zapdb::KeyspaceCreateOptions::default)?;
 
     for word in WORDS {
         for term in permuterm(word) {

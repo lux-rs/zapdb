@@ -198,14 +198,14 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
     /// let tree = db.keyspace("default", KeyspaceCreateOptions::default)?;
     /// assert_eq!("default", &**tree.name());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn name(&self) -> &KeyspaceKey {
@@ -217,7 +217,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -228,7 +228,7 @@ impl Keyspace {
     /// tree.clear()?;
     /// assert!(!tree.contains_key("a")?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -386,14 +386,14 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
     /// # let tree = db.keyspace("default", KeyspaceCreateOptions::default)?;
     /// assert_eq!(0, tree.disk_space());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn disk_space(&self) -> u64 {
@@ -407,7 +407,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -417,7 +417,7 @@ impl Keyspace {
     /// tree.insert("g", "abc")?;
     /// assert_eq!(3, tree.iter().count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     #[expect(clippy::iter_without_into_iter)]
@@ -434,7 +434,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -444,7 +444,7 @@ impl Keyspace {
     /// tree.insert("g", "abc")?;
     /// assert_eq!(2, tree.range("a"..="f").count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn range<K: AsRef<[u8]>, R: RangeBounds<K>>(&self, range: R) -> Iter {
         let nonce = self.supervisor.snapshot_tracker.open();
@@ -459,7 +459,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -469,7 +469,7 @@ impl Keyspace {
     /// tree.insert("abc", "abc")?;
     /// assert_eq!(2, tree.prefix("ab").count());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn prefix<K: AsRef<[u8]>>(&self, prefix: K) -> Iter {
         let nonce = self.supervisor.snapshot_tracker.open();
@@ -488,7 +488,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -502,7 +502,7 @@ impl Keyspace {
     /// // Oops! approximate_len will not be reliable here
     /// assert_eq!(tree.approximate_len(), 2);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     #[must_use]
     pub fn approximate_len(&self) -> usize {
@@ -523,7 +523,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -535,7 +535,7 @@ impl Keyspace {
     /// tree.insert("5", "abc")?;
     /// assert_eq!(tree.len()?, 3);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -559,7 +559,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -569,7 +569,7 @@ impl Keyspace {
     /// tree.insert("a", "abc")?;
     /// assert!(!tree.is_empty()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -584,7 +584,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -594,7 +594,7 @@ impl Keyspace {
     /// tree.insert("a", "abc")?;
     /// assert!(tree.contains_key("a")?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -609,7 +609,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -619,7 +619,7 @@ impl Keyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(Some("my_value".as_bytes().into()), item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -634,7 +634,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -644,7 +644,7 @@ impl Keyspace {
     /// let len = tree.size_of("a")?.unwrap_or_default();
     /// assert_eq!("my_value".len() as u32, len);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -660,7 +660,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -672,7 +672,7 @@ impl Keyspace {
     /// let key = tree.first_key_value().expect("item should exist").key()?;
     /// assert_eq!(&*key, "1".as_bytes());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn first_key_value(&self) -> Option<Guard> {
         self.tree.first_key_value(SeqNo::MAX, None).map(Guard)
@@ -684,7 +684,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -696,7 +696,7 @@ impl Keyspace {
     /// let key = tree.last_key_value().expect("item should exist").key()?;
     /// assert_eq!(&*key, "5".as_bytes());
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     pub fn last_key_value(&self) -> Option<Guard> {
         self.tree.last_key_value(SeqNo::MAX, None).map(Guard)
@@ -959,7 +959,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -968,7 +968,7 @@ impl Keyspace {
     ///
     /// assert!(!tree.is_empty()?);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -1032,7 +1032,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -1047,7 +1047,7 @@ impl Keyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(None, item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors
@@ -1117,7 +1117,7 @@ impl Keyspace {
     /// # Examples
     ///
     /// ```
-    /// # use fjall::{Database, KeyspaceCreateOptions};
+    /// # use zapdb::{Database, KeyspaceCreateOptions};
     /// #
     /// # let folder = tempfile::tempdir()?;
     /// # let db = Database::builder(folder).open()?;
@@ -1132,7 +1132,7 @@ impl Keyspace {
     /// let item = tree.get("a")?;
     /// assert_eq!(None, item);
     /// #
-    /// # Ok::<(), fjall::Error>(())
+    /// # Ok::<(), zapdb::Error>(())
     /// ```
     ///
     /// # Errors

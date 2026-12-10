@@ -1,4 +1,4 @@
-use fjall::compaction::filter::*;
+use zapdb::compaction::filter::*;
 use serde::{Deserialize, Serialize};
 use std::sync::{atomic::AtomicU64, Arc};
 
@@ -46,10 +46,10 @@ impl Factory for MyFactory {
     }
 }
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let ttl_watermark = Arc::new(AtomicU64::default());
 
-    let db = fjall::Database::builder(".fjall_data")
+    let db = zapdb::Database::builder(".fjall_data")
         .with_compaction_filter_factories({
             let ttl_watermark = ttl_watermark.clone();
 
@@ -61,7 +61,7 @@ fn main() -> fjall::Result<()> {
         .temporary(true)
         .open()?;
 
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
 
     items.insert(
         "a",

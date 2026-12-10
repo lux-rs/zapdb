@@ -1,10 +1,10 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 const ITEM_COUNT: usize = 10_000;
 
 #[test]
-fn reload_with_memtable() -> fjall::Result<()> {
+fn reload_with_memtable() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

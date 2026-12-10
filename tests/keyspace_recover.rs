@@ -1,8 +1,8 @@
-use fjall::config::{
+use zapdb::config::{
     BlockSizePolicy, FilterPolicy, FilterPolicyEntry, HashRatioPolicy, PinningPolicy,
     RestartIntervalPolicy,
 };
-use fjall::{AbstractTree, CompressionType, Database, KeyspaceCreateOptions, KvSeparationOptions};
+use zapdb::{AbstractTree, CompressionType, Database, KeyspaceCreateOptions, KvSeparationOptions};
 use lsm_tree::compaction::CompactionStrategy;
 use std::sync::Arc;
 use test_log::test;
@@ -10,10 +10,10 @@ use test_log::test;
 const ITEM_COUNT: usize = 100;
 
 #[test]
-fn reload_keyspace_config_fifo() -> fjall::Result<()> {
+fn reload_keyspace_config_fifo() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
-    let strategy = fjall::compaction::Fifo::new(555, Some(6));
+    let strategy = zapdb::compaction::Fifo::new(555, Some(6));
 
     let expected_kvs = strategy.get_config();
 
@@ -41,10 +41,10 @@ fn reload_keyspace_config_fifo() -> fjall::Result<()> {
 }
 
 #[test]
-fn reload_keyspace_config_leveled() -> fjall::Result<()> {
+fn reload_keyspace_config_leveled() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
-    let strategy = fjall::compaction::Leveled::default()
+    let strategy = zapdb::compaction::Leveled::default()
         .with_l0_threshold(6)
         .with_level_ratio_policy(vec![4.0, 6.0, 8.0])
         .with_table_target_size(100_000_000);
@@ -75,7 +75,7 @@ fn reload_keyspace_config_leveled() -> fjall::Result<()> {
 }
 
 #[test]
-fn reload_keyspace_config() -> fjall::Result<()> {
+fn reload_keyspace_config() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let data_block_size = BlockSizePolicy::all(6_666);
@@ -90,7 +90,7 @@ fn reload_keyspace_config() -> fjall::Result<()> {
     let index_block_partitioning_policy = PinningPolicy::new([false, false, false, false, true]);
 
     let filter_policy = FilterPolicy::new([FilterPolicyEntry::Bloom(
-        fjall::config::BloomConstructionPolicy::FalsePositiveRate(0.54321),
+        zapdb::config::BloomConstructionPolicy::FalsePositiveRate(0.54321),
     )]);
 
     let data_block_hash_ratio_policy = HashRatioPolicy::all(0.5);
@@ -196,7 +196,7 @@ fn reload_keyspace_config() -> fjall::Result<()> {
 }
 
 #[test]
-fn reload_keyspace_config_blob_opts() -> fjall::Result<()> {
+fn reload_keyspace_config_blob_opts() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {
@@ -231,7 +231,7 @@ fn reload_keyspace_config_blob_opts() -> fjall::Result<()> {
 }
 
 #[test]
-fn reload_with_keyspaces() -> fjall::Result<()> {
+fn reload_with_keyspaces() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     {

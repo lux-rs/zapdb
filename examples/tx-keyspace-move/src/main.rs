@@ -1,17 +1,17 @@
-use fjall::{PersistMode, Readable, SingleWriterTxDatabase};
+use zapdb::{PersistMode, Readable, SingleWriterTxDatabase};
 use std::path::Path;
 
 const ITEM_COUNT: u64 = 200;
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = Path::new(".fjall_data");
 
     let db = SingleWriterTxDatabase::builder(path)
         .temporary(true)
         .open()?;
 
-    let src = db.keyspace("src", fjall::KeyspaceCreateOptions::default)?;
-    let dst = db.keyspace("dst", fjall::KeyspaceCreateOptions::default)?;
+    let src = db.keyspace("src", zapdb::KeyspaceCreateOptions::default)?;
+    let dst = db.keyspace("dst", zapdb::KeyspaceCreateOptions::default)?;
 
     for _ in 0..ITEM_COUNT {
         src.insert(scru128::new_string(), "")?;
@@ -50,7 +50,7 @@ fn main() -> fjall::Result<()> {
                         let ms = rng.gen_range(10..100);
                         std::thread::sleep(std::time::Duration::from_millis(ms));
                     } else {
-                        return Ok::<_, fjall::Error>(());
+                        return Ok::<_, zapdb::Error>(());
                     }
                 }
             })

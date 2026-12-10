@@ -1,18 +1,18 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
-struct Counter<'a, I: DoubleEndedIterator<Item = fjall::Result<fjall::KvPair>>> {
+struct Counter<'a, I: DoubleEndedIterator<Item = zapdb::Result<zapdb::KvPair>>> {
     iter: &'a mut I,
 }
 
-impl<'a, I: DoubleEndedIterator<Item = fjall::Result<fjall::KvPair>>> Counter<'a, I> {
+impl<'a, I: DoubleEndedIterator<Item = zapdb::Result<zapdb::KvPair>>> Counter<'a, I> {
     pub fn execute(self) -> usize {
         self.iter.count()
     }
 }
 
 #[test]
-fn keyspace_iter_lifetime() -> fjall::Result<()> {
+fn keyspace_iter_lifetime() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;

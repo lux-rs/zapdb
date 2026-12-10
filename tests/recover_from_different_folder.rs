@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions};
+use zapdb::{Database, KeyspaceCreateOptions};
 use test_log::test;
 
 #[test]
-fn recover_from_different_folder() -> fjall::Result<()> {
+fn recover_from_different_folder() -> zapdb::Result<()> {
     if std::path::Path::new(".test").try_exists()? {
         std::fs::remove_dir_all(".test")?;
     }

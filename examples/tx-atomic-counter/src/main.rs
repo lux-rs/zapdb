@@ -1,16 +1,16 @@
-use fjall::{PersistMode, Readable, SingleWriterTxDatabase};
+use zapdb::{PersistMode, Readable, SingleWriterTxDatabase};
 use std::path::Path;
 
 const LIMIT: u64 = 100;
 
-fn main() -> fjall::Result<()> {
+fn main() -> zapdb::Result<()> {
     let path = Path::new(".fjall_data");
 
     let db = SingleWriterTxDatabase::builder(path)
         .temporary(true)
         .open()?;
 
-    let counters = db.keyspace("counters", fjall::KeyspaceCreateOptions::default)?;
+    let counters = db.keyspace("counters", zapdb::KeyspaceCreateOptions::default)?;
 
     counters.insert("c1", 0_u64.to_be_bytes())?;
 
@@ -34,7 +34,7 @@ fn main() -> fjall::Result<()> {
                     let prev = u64::from_be_bytes(bytes);
 
                     if prev >= LIMIT {
-                        return Ok::<_, fjall::Error>(());
+                        return Ok::<_, zapdb::Error>(());
                     }
 
                     let next = prev + 1;

@@ -1,8 +1,8 @@
-use fjall::{Database, KeyspaceCreateOptions, KvSeparationOptions};
+use zapdb::{Database, KeyspaceCreateOptions, KvSeparationOptions};
 use test_log::test;
 
 #[test]
-fn batch_simple() -> fjall::Result<()> {
+fn batch_simple() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -22,7 +22,7 @@ fn batch_simple() -> fjall::Result<()> {
 }
 
 #[test]
-fn blob_batch_simple() -> fjall::Result<()> {
+fn blob_batch_simple() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;
@@ -49,7 +49,7 @@ fn blob_batch_simple() -> fjall::Result<()> {
 }
 
 #[test]
-fn batch_multi_keys() -> fjall::Result<()> {
+fn batch_multi_keys() -> zapdb::Result<()> {
     let folder = tempfile::tempdir()?;
 
     let db = Database::builder(&folder).open()?;

@@ -1,9 +1,9 @@
 use tokio::task::spawn_blocking;
 
 #[tokio::main]
-async fn main() -> fjall::Result<()> {
-    let db = fjall::Database::builder(".fjall_data").open()?;
-    let items = db.keyspace("items", fjall::KeyspaceCreateOptions::default)?;
+async fn main() -> zapdb::Result<()> {
+    let db = zapdb::Database::builder(".fjall_data").open()?;
+    let items = db.keyspace("items", zapdb::KeyspaceCreateOptions::default)?;
 
     {
         let items = items.clone();
